@@ -1,179 +1,482 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of a Junior Software Developer">
-    <title>My Portfolio | Junior Developer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Muhammad Tiar Zuhairmawan — Junior Software Developer focused on backend development, full-stack applications, QA, and automation.">
+  <meta property="og:title" content="Muhammad Tiar Zuhairmawan | Junior Software Developer">
+  <meta property="og:description" content="Computer Engineering graduate building practical software, backend systems, and automation solutions.">
+  <title>Muhammad Tiar Zuhairmawan | Junior Software Developer</title>
 
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+
+  <!-- Additional styles for portfolio sections and language control -->
+  <style>
+    .navbar { flex-wrap: wrap; gap: 16px; }
+    .navbar nav { flex-wrap: wrap; align-items: center; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-toggle {
+      border: 1px solid rgba(56,189,248,.45);
+      color: var(--primary);
+      background: rgba(56,189,248,.08);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s;
+    }
+    .lang-toggle:hover { background: rgba(56,189,248,.17); transform: translateY(-2px); }
+    .avatar-initials {
+      width: 108px; height: 108px; border-radius: 30px;
+      display: grid; place-items: center; margin-bottom: 24px;
+      background: linear-gradient(135deg, #12304b, #0e7490);
+      border: 1px solid rgba(125,211,252,.4);
+      box-shadow: 0 18px 55px rgba(14,116,144,.22);
+      color: #e0f2fe; font-size: 38px; font-weight: 800;
+      letter-spacing: -3px;
+    }
+    .hero-location { color: var(--muted); font-size: 13px; margin-top: 22px; }
+    .hero-location span { color: var(--primary); }
+    .experience-grid, .education-grid, .certifications-grid, .contact-grid {
+      display: grid; gap: 18px;
+    }
+    .experience-grid { grid-template-columns: 1fr; }
+    .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .certifications-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+    .experience-card, .education-card, .cert-card, .contact-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 25px; min-width: 0;
+    }
+    .experience-card, .education-card, .cert-card { transition: .3s; }
+    .experience-card:hover, .education-card:hover, .cert-card:hover, .contact-card:hover {
+      border-color: var(--primary); transform: translateY(-4px);
+    }
+    .experience-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 18px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .experience-card h3, .education-card h3, .cert-card h3 {
+      font-size: 18px; margin-bottom: 5px; color: var(--text);
+    }
+    .company, .date, .muted-small { color: var(--muted); font-size: 13px; }
+    .date {
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 10px; white-space: nowrap;
+    }
+    .bullet-list { padding-left: 19px; color: var(--muted); font-size: 14px; }
+    .bullet-list li { padding: 4px 0; }
+    .skill-group-title { color: var(--primary); font-size: 13px; margin: 22px 0 12px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .tag-list span {
+      display: inline-block; background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.13); color: #bae6fd;
+      border-radius: 6px; padding: 5px 9px; font-size: 11px;
+    }
+    .project-impact {
+      color: var(--primary); font-weight: 700; font-size: 13px;
+      margin: 0 0 16px;
+    }
+    .education-card p, .cert-card p, .contact-card p {
+      color: var(--muted); font-size: 14px; margin-top: 8px;
+    }
+    .contact-card { display: block; color: var(--text); transition: .25s; }
+    .contact-card strong { display: block; color: var(--primary); margin-bottom: 6px; }
+    .contact-card p { overflow-wrap: anywhere; }
+    .contact-intro { max-width: 650px; margin: 0 auto; }
+    .contact .section-label { text-align: center; }
+    .contact h2 { text-align: center; }
+    .footer-copy { padding: 25px; text-align: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .footer-copy span { color: inherit; }
+    .footer-copy .footer-accent { color: var(--primary); }
+    .lead { color: var(--muted); max-width: 780px; }
+    .section-note { color: var(--muted); font-size: 12px; margin-top: 15px; }
+    .project-card { min-height: 100%; }
+    .project-card h3 { overflow-wrap: anywhere; }
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .navbar { padding: 15px 5%; }
+      .nav-actions { width: 100%; justify-content: center; }
+      .education-grid, .certifications-grid { grid-template-columns: 1fr; }
+      .experience-card, .education-card, .cert-card { padding: 20px; }
+      .avatar-initials { width: 88px; height: 88px; font-size: 32px; }
+    }
+  </style>
 </head>
 
 <body>
+  <header class="navbar">
+    <a href="#home" class="logo" aria-label="Muhammad Tiar Zuhairmawan home">MT<span>.</span></a>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <a href="#home" class="logo">T<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-en="Home" data-id="Beranda">Home</a>
+      <a href="#about" data-en="About" data-id="Tentang">About</a>
+      <a href="#skills" data-en="Skills" data-id="Keahlian">Skills</a>
+      <a href="#experience" data-en="Experience" data-id="Pengalaman">Experience</a>
+      <a href="#projects" data-en="Projects" data-id="Proyek">Projects</a>
+      <a href="#education" data-en="Education" data-id="Pendidikan">Education</a>
+      <a href="#certifications" data-en="Certifications" data-id="Sertifikasi">Certifications</a>
+      <a href="#contact" data-en="Contact" data-id="Kontak">Contact</a>
+    </nav>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="languageToggle" type="button"
+              aria-label="Switch to Indonesian" title="Switch language">ID</button>
+    </div>
+  </header>
 
+  <main>
     <!-- HERO -->
     <section id="home" class="hero">
-        <div class="hero-content">
-            <p class="greeting">HELLO, WORLD! 👋</p>
+      <div class="hero-content">
+        <div class="avatar-initials" aria-label="Initials MT">MT</div>
+        <p class="greeting" data-en="HELLO, I'M" data-id="HALO, SAYA">HELLO, I'M</p>
+        <h1>Muhammad Tiar <span>Zuhairmawan</span></h1>
+        <h2 style="font-size: clamp(22px, 3vw, 32px); margin: 0 0 20px;"
+            data-en="Junior Software Developer"
+            data-id="Junior Software Developer">Junior Software Developer</h2>
+        <p class="hero-description"
+           data-en="Computer Engineering graduate focused on backend and full-stack development, software quality, and workflow automation. I build practical solutions that make operational processes faster, more accurate, and more reliable."
+           data-id="Lulusan Teknik Komputer yang berfokus pada pengembangan backend dan full-stack, kualitas perangkat lunak, serta otomatisasi alur kerja. Saya membangun solusi praktis untuk membuat proses operasional lebih cepat, akurat, dan andal.">
+          Computer Engineering graduate focused on backend and full-stack development, software quality, and workflow automation. I build practical solutions that make operational processes faster, more accurate, and more reliable.
+        </p>
 
-            <h1>
-                I'm a <span>Junior Software Developer</span>
-            </h1>
-
-            <p class="hero-description">
-                Passionate about building web applications,
-                backend systems, and technology-driven solutions.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary">
-                    View My Projects
-                </a>
-
-                <a href="#contact" class="btn secondary">
-                    Contact Me
-                </a>
-            </div>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn primary" data-en="Explore Projects" data-id="Lihat Proyek">Explore Projects</a>
+          <a href="#contact" class="btn secondary" data-en="Contact Me" data-id="Hubungi Saya">Contact Me</a>
         </div>
 
-        <div class="hero-decoration">
-            <div class="code-card">
-                <p class="code-title">developer.js</p>
-                <pre>
-const developer = {
-  role: "Junior Developer",
-  passion: "Technology",
-  focus: "Building Solutions",
-  status: "Always Learning"
-};
-                </pre>
-            </div>
+        <p class="hero-location">
+          <span>●</span>
+          <span data-en="Bogor, West Java, Indonesia" data-id="Bogor, Jawa Barat, Indonesia">Bogor, West Java, Indonesia</span>
+        </p>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="code-card">
+          <p class="code-title">developer.profile</p>
+          <pre><code>const developer = {
+  name: "Muhammad Tiar",
+  role: "Junior Software Developer",
+  focus: [
+    "Backend Development",
+    "Full-Stack Development",
+    "QA & Automation"
+  ],
+  mindset: "Always Learning"
+};</code></pre>
         </div>
+      </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="section">
-        <p class="section-label">GET TO KNOW ME</p>
-        <h2>About <span>Me</span></h2>
+      <p class="section-label" data-en="GET TO KNOW ME" data-id="KENALI SAYA">GET TO KNOW ME</p>
+      <h2><span data-en="About" data-id="Tentang">About</span> <span data-en="Me" data-id="Saya">Me</span></h2>
+      <p class="section-description"
+         data-en="I hold a Bachelor's degree in Computer Engineering from Universitas Pendidikan Indonesia, graduating with a 3.82/4.00 GPA. My experience spans application development, system operations, data validation, API development and testing, and network configuration. I have also contributed to web-based data-management systems handling more than 5,000 records. I enjoy understanding operational challenges and translating them into reliable software solutions."
+         data-id="Saya merupakan Sarjana Teknik Komputer dari Universitas Pendidikan Indonesia dengan IPK 3,82/4,00. Pengalaman saya mencakup pengembangan aplikasi, operasional sistem, validasi data, pengembangan dan pengujian API, serta konfigurasi jaringan. Saya juga berkontribusi pada sistem pengelolaan data berbasis web yang menangani lebih dari 5.000 data. Saya senang memahami tantangan operasional dan menerjemahkannya menjadi solusi perangkat lunak yang andal.">
+        I hold a Bachelor's degree in Computer Engineering from Universitas Pendidikan Indonesia, graduating with a 3.82/4.00 GPA. My experience spans application development, system operations, data validation, API development and testing, and network configuration. I have also contributed to web-based data-management systems handling more than 5,000 records. I enjoy understanding operational challenges and translating them into reliable software solutions.
+      </p>
 
-        <p class="section-description">
-            I am a Computer Science graduate with an interest
-            in software development, backend engineering,
-            database management, and automation.
-            I enjoy learning new technologies and creating
-            applications that solve real-world problems.
-        </p>
+      <div class="skills-grid" style="margin-top: 35px;">
+        <div class="skill-card">
+          <h3 style="font-size: 28px; color: var(--primary);">3.82/4.00</h3>
+          <p class="muted-small" data-en="GPA — Computer Engineering" data-id="IPK — Teknik Komputer">GPA — Computer Engineering</p>
+        </div>
+        <div class="skill-card">
+          <h3 style="font-size: 28px; color: var(--primary);">95%+</h3>
+          <p class="muted-small" data-en="Operational data validation accuracy" data-id="Akurasi validasi data operasional">Operational data validation accuracy</p>
+        </div>
+        <div class="skill-card">
+          <h3 style="font-size: 28px; color: var(--primary);">5 min → 10 sec</h3>
+          <p class="muted-small" data-en="Document search time improvement" data-id="Peningkatan waktu pencarian dokumen">Document search time improvement</p>
+        </div>
+      </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills" class="section">
-        <p class="section-label">WHAT I WORK WITH</p>
-        <h2>Technical <span>Skills</span></h2>
+      <p class="section-label" data-en="WHAT I WORK WITH" data-id="KEMAMPUAN TEKNIS">WHAT I WORK WITH</p>
+      <h2><span data-en="Technical" data-id="Keahlian">Technical</span> <span data-en="Skills" data-id="Teknis">Skills</span></h2>
 
-        <div class="skills-grid">
-            <div class="skill-card">Python</div>
-            <div class="skill-card">JavaScript</div>
-            <div class="skill-card">Node.js</div>
-            <div class="skill-card">Laravel</div>
-            <div class="skill-card">MySQL</div>
-            <div class="skill-card">Firebase</div>
-            <div class="skill-card">REST API</div>
-            <div class="skill-card">Git & GitHub</div>
-            <div class="skill-card">OCR & AI API</div>
-        </div>
+      <h3 class="skill-group-title" data-en="Programming & Backend" data-id="Pemrograman & Backend">Programming & Backend</h3>
+      <div class="skills-grid">
+        <div class="skill-card">Python</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Node.js</div>
+        <div class="skill-card">Laravel</div>
+        <div class="skill-card">RESTful API</div>
+        <div class="skill-card">API Integration</div>
+      </div>
+
+      <h3 class="skill-group-title" data-en="Database & Application Security" data-id="Basis Data & Keamanan Aplikasi">Database & Application Security</h3>
+      <div class="skills-grid">
+        <div class="skill-card">MySQL</div>
+        <div class="skill-card">Firebase</div>
+        <div class="skill-card">Authentication</div>
+        <div class="skill-card">Role-Based Access Control (RBAC)</div>
+      </div>
+
+      <h3 class="skill-group-title" data-en="Software Quality, AI & Automation" data-id="Kualitas Perangkat Lunak, AI & Otomatisasi">Software Quality, AI & Automation</h3>
+      <div class="skills-grid">
+        <div class="skill-card">Postman API Testing</div>
+        <div class="skill-card" data-en="Functional Testing" data-id="Pengujian Fungsional">Functional Testing</div>
+        <div class="skill-card" data-en="Test Scenario Execution" data-id="Pelaksanaan Skenario Pengujian">Test Scenario Execution</div>
+        <div class="skill-card" data-en="Request & Response Validation" data-id="Validasi Request & Response">Request & Response Validation</div>
+        <div class="skill-card" data-en="Input Validation" data-id="Validasi Input">Input Validation</div>
+        <div class="skill-card" data-en="Authentication & Authorization Testing" data-id="Pengujian Autentikasi & Otorisasi">Authentication & Authorization Testing</div>
+        <div class="skill-card" data-en="Bug Identification & Troubleshooting" data-id="Identifikasi Bug & Troubleshooting">Bug Identification & Troubleshooting</div>
+        <div class="skill-card">OCR Integration</div>
+        <div class="skill-card">AI API Integration</div>
+        <div class="skill-card" data-en="Workflow Automation" data-id="Otomatisasi Alur Kerja">Workflow Automation</div>
+        <div class="skill-card" data-en="Data Validation & Reconciliation" data-id="Validasi & Rekonsiliasi Data">Data Validation & Reconciliation</div>
+      </div>
+
+      <h3 class="skill-group-title" data-en="Data Management" data-id="Manajemen Data">Data Management</h3>
+      <div class="skills-grid">
+        <div class="skill-card" data-en="Data Processing" data-id="Pemrosesan Data">Data Processing</div>
+        <div class="skill-card" data-en="Data Compression" data-id="Kompresi Data">Data Compression</div>
+        <div class="skill-card" data-en="Data Reconciliation" data-id="Rekonsiliasi Data">Data Reconciliation</div>
+      </div>
+
+      <h3 class="skill-group-title" data-en="Networking & Infrastructure" data-id="Jaringan & Infrastruktur">Networking & Infrastructure</h3>
+      <div class="skills-grid">
+        <div class="skill-card">LAN & IP Addressing</div>
+        <div class="skill-card">Router & Switch</div>
+        <div class="skill-card">Wireshark</div>
+        <div class="skill-card" data-en="Network Traffic Analysis" data-id="Analisis Lalu Lintas Jaringan">Network Traffic Analysis</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <p class="section-label" data-en="MY PROFESSIONAL JOURNEY" data-id="PERJALANAN PROFESIONAL">MY PROFESSIONAL JOURNEY</p>
+      <h2><span data-en="Work" data-id="Pengalaman">Work</span> <span data-en="Experience" data-id="Kerja">Experience</span></h2>
+
+      <div class="experience-grid">
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3 data-en="Network Operations Partnership — Eastern Jabotabek" data-id="Network Operations Partnership — Eastern Jabotabek">Network Operations Partnership — Eastern Jabotabek</h3>
+              <p class="company">PT Telekomunikasi Selular (Telkomsel) · Bogor</p>
+            </div>
+            <span class="date" data-en="Dec 2025 – May 2026" data-id="Des 2025 – Mei 2026">Dec 2025 – May 2026</span>
+          </div>
+          <ul class="bullet-list">
+            <li data-en="Validated and verified electricity payment data across in-building and centralized systems, achieving more than 95% accuracy through structured reconciliation." data-id="Melakukan validasi dan verifikasi data pembayaran listrik pada sistem in-building dan terpusat dengan akurasi lebih dari 95% melalui rekonsiliasi terstruktur.">Validated and verified electricity payment data across in-building and centralized systems, achieving more than 95% accuracy through structured reconciliation.</li>
+            <li data-en="Reconciled invoice and operational data, investigated discrepancies, and checked supporting documents to improve data consistency." data-id="Merekonsiliasi data invoice dan operasional, menelusuri ketidaksesuaian, serta memeriksa dokumen pendukung untuk meningkatkan konsistensi data.">Reconciled invoice and operational data, investigated discrepancies, and checked supporting documents to improve data consistency.</li>
+            <li data-en="Developed a web application integrating OCR and AI APIs to extract and search document information, reducing search time from around 5 minutes to 10 seconds." data-id="Mengembangkan aplikasi web yang mengintegrasikan OCR dan AI API untuk mengekstrak serta mencari informasi dokumen, memangkas waktu pencarian dari sekitar 5 menit menjadi 10 detik.">Developed a web application integrating OCR and AI APIs to extract and search document information, reducing search time from around 5 minutes to 10 seconds.</li>
+          </ul>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3 data-en="Data Management" data-id="Data Management">Data Management</h3>
+              <p class="company">PT PYX Solusi Teknologi · Tangerang</p>
+            </div>
+            <span class="date" data-en="Aug 2025 – Nov 2025" data-id="Agu 2025 – Nov 2025">Aug 2025 – Nov 2025</span>
+          </div>
+          <ul class="bullet-list">
+            <li data-en="Processed and validated up to 150 data entries per day while supporting a team workflow handling more than 2,000 records per day." data-id="Memproses dan memvalidasi hingga 150 entri data per hari serta mendukung alur kerja tim dengan lebih dari 2.000 data per hari.">Processed and validated up to 150 data entries per day while supporting a team workflow handling more than 2,000 records per day.</li>
+            <li data-en="Developed a Python-based web application for image and data compression, reducing file sizes from above 1 MB to below 1 MB without reducing quality." data-id="Mengembangkan aplikasi web berbasis Python untuk kompresi gambar dan data, mengurangi ukuran file dari lebih dari 1 MB menjadi di bawah 1 MB tanpa menurunkan kualitas.">Developed a Python-based web application for image and data compression, reducing file sizes from above 1 MB to below 1 MB without reducing quality.</li>
+            <li data-en="Automated data processing and upload workflows, reducing data-entry time from around 5 minutes to less than 1 minute." data-id="Mengotomatisasi proses pengolahan dan unggah data, memangkas waktu entri dari sekitar 5 menit menjadi kurang dari 1 menit.">Automated data processing and upload workflows, reducing data-entry time from around 5 minutes to less than 1 minute.</li>
+          </ul>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3 data-en="Fullstack Developer" data-id="Fullstack Developer">Fullstack Developer</h3>
+              <p class="company" data-en="Ministry of Defense of the Republic of Indonesia · Jakarta" data-id="Kementerian Pertahanan Republik Indonesia · Jakarta">Ministry of Defense of the Republic of Indonesia · Jakarta</p>
+            </div>
+            <span class="date" data-en="Aug 2024 – Aug 2025" data-id="Agu 2024 – Agu 2025">Aug 2024 – Aug 2025</span>
+          </div>
+          <ul class="bullet-list">
+            <li data-en="Developed dynamic data-management features, including filtering, sorting, tagging, and column management." data-id="Mengembangkan fitur pengelolaan data dinamis, termasuk filtering, sorting, tagging, dan manajemen kolom.">Developed dynamic data-management features, including filtering, sorting, tagging, and column management.</li>
+            <li data-en="Built and maintained RESTful APIs with authentication and Role-Based Access Control (RBAC)." data-id="Membangun dan memelihara RESTful API dengan autentikasi dan Role-Based Access Control (RBAC).">Built and maintained RESTful APIs with authentication and Role-Based Access Control (RBAC).</li>
+            <li data-en="Performed API and functional testing with Postman, validating requests, responses, authentication, authorization, and input handling." data-id="Melakukan API testing dan functional testing menggunakan Postman, mencakup validasi request, response, autentikasi, otorisasi, dan input.">Performed API and functional testing with Postman, validating requests, responses, authentication, authorization, and input handling.</li>
+            <li data-en="Configured local networks, IP addressing, routers, and switches to support restricted internal application access." data-id="Mengonfigurasi jaringan lokal, pengalamatan IP, router, dan switch untuk mendukung akses aplikasi melalui jaringan internal.">Configured local networks, IP addressing, routers, and switches to support restricted internal application access.</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects" class="section">
-        <p class="section-label">MY RECENT WORK</p>
-        <h2>Featured <span>Projects</span></h2>
+      <p class="section-label" data-en="SELECTED WORK & CASE STUDIES" data-id="KARYA & STUDI KASUS PILIHAN">SELECTED WORK & CASE STUDIES</p>
+      <h2><span data-en="Featured" data-id="Proyek">Featured</span> <span data-en="Projects" data-id="Unggulan">Projects</span></h2>
+      <p class="lead" data-en="A selection of development and technical projects based on my professional experience and academic work." data-id="Pilihan proyek pengembangan dan teknis yang berasal dari pengalaman profesional serta karya akademik saya.">A selection of development and technical projects based on my professional experience and academic work.</p>
 
-        <div class="projects-grid">
+      <div class="projects-grid" style="margin-top: 30px;">
+        <article class="project-card">
+          <div class="project-icon">🤖</div>
+          <h3>AI-Powered OCR Document Application</h3>
+          <p data-en="A web application integrating OCR and AI APIs to extract and search information from documents, reducing a manual search process from around 5 minutes to 10 seconds." data-id="Aplikasi web yang mengintegrasikan OCR dan AI API untuk mengekstrak serta mencari informasi dokumen, memangkas proses pencarian manual dari sekitar 5 menit menjadi 10 detik.">A web application integrating OCR and AI APIs to extract and search information from documents, reducing a manual search process from around 5 minutes to 10 seconds.</p>
+          <p class="project-impact" data-en="Impact: ~5 minutes → 10 seconds" data-id="Dampak: ~5 menit → 10 detik">Impact: ~5 minutes → 10 seconds</p>
+          <div class="project-tech"><span>OCR</span><span>AI API</span><span>Web Application</span></div>
+        </article>
 
-            <article class="project-card">
-                <div class="project-icon">🤖</div>
-                <h3>AI-Based OCR Application</h3>
-                <p>
-                    A web application integrating AI and OCR
-                    technology to automate document processing.
-                </p>
-                <div class="project-tech">
-                    <span>JavaScript</span>
-                    <span>AI API</span>
-                    <span>OCR</span>
-                </div>
-            </article>
+        <article class="project-card">
+          <div class="project-icon">⚙️</div>
+          <h3>Python Data Compression & Workflow Automation</h3>
+          <p data-en="A Python-based web tool for image/data compression and workflow automation. The work reduced file sizes to below 1 MB without quality loss and shortened upload entry time to under one minute." data-id="Tools web berbasis Python untuk kompresi gambar/data dan otomatisasi alur kerja. Pekerjaan ini mengurangi ukuran file menjadi di bawah 1 MB tanpa penurunan kualitas dan memangkas waktu entri unggah menjadi kurang dari satu menit.">A Python-based web tool for image/data compression and workflow automation. The work reduced file sizes to below 1 MB without quality loss and shortened upload entry time to under one minute.</p>
+          <p class="project-impact" data-en="Impact: ~5 minutes → under 1 minute" data-id="Dampak: ~5 menit → kurang dari 1 menit">Impact: ~5 minutes → under 1 minute</p>
+          <div class="project-tech"><span>Python</span><span>Automation</span><span>Data Processing</span></div>
+        </article>
 
-            <article class="project-card">
-                <div class="project-icon">📊</div>
-                <h3>Data Validation System</h3>
-                <p>
-                    A data validation and reconciliation workflow
-                    designed to improve accuracy and efficiency.
-                </p>
-                <div class="project-tech">
-                    <span>Python</span>
-                    <span>Database</span>
-                </div>
-            </article>
+        <article class="project-card">
+          <div class="project-icon">🔐</div>
+          <h3>Secure Mobile Chat Application</h3>
+          <p data-en="An academic project developing a mobile chat application using hybrid RC4 and Caesar Cipher encryption with end-to-end encryption. Network traffic was examined using Wireshark." data-id="Proyek akademik pengembangan aplikasi chat mobile menggunakan enkripsi hibrida RC4 dan Caesar Cipher dengan end-to-end encryption. Lalu lintas jaringan diperiksa menggunakan Wireshark.">An academic project developing a mobile chat application using hybrid RC4 and Caesar Cipher encryption with end-to-end encryption. Network traffic was examined using Wireshark.</p>
+          <p class="project-impact" data-en="Reported correlation coefficient: -0.014" data-id="Koefisien korelasi yang dilaporkan: -0,014">Reported correlation coefficient: -0.014</p>
+          <div class="project-tech"><span>Mobile Application</span><span>Encryption</span><span>Wireshark</span></div>
+        </article>
 
-            <article class="project-card">
-                <div class="project-icon">⚙️</div>
-                <h3>Process Automation</h3>
-                <p>
-                    An automation solution designed to simplify
-                    repetitive data processing and uploading tasks.
-                </p>
-                <div class="project-tech">
-                    <span>JavaScript</span>
-                    <span>Automation</span>
-                </div>
-            </article>
+        <article class="project-card">
+          <div class="project-icon">🗂️</div>
+          <h3>Enterprise Data Management & REST API</h3>
+          <p data-en="Contributed to dynamic data-management features and RESTful API services, including filtering, sorting, tagging, authentication, RBAC, and API testing with Postman." data-id="Berkontribusi pada fitur pengelolaan data dinamis dan layanan RESTful API, termasuk filtering, sorting, tagging, autentikasi, RBAC, serta pengujian API menggunakan Postman.">Contributed to dynamic data-management features and RESTful API services, including filtering, sorting, tagging, authentication, RBAC, and API testing with Postman.</p>
+          <p class="project-impact" data-en="Focus: secure access & reliable API behavior" data-id="Fokus: akses aman & keandalan API">Focus: secure access & reliable API behavior</p>
+          <div class="project-tech"><span>RESTful API</span><span>RBAC</span><span>Postman</span></div>
+        </article>
+      </div>
+      <p class="section-note" data-en="Some projects were completed in professional environments. Public code, screenshots, or implementation details may be limited by confidentiality requirements." data-id="Sebagian proyek dikerjakan dalam lingkungan profesional. Kode, tangkapan layar, atau detail implementasi yang dipublikasikan dapat dibatasi oleh ketentuan kerahasiaan.">Some projects were completed in professional environments. Public code, screenshots, or implementation details may be limited by confidentiality requirements.</p>
+    </section>
 
-        </div>
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <p class="section-label" data-en="ACADEMIC BACKGROUND" data-id="LATAR BELAKANG AKADEMIK">ACADEMIC BACKGROUND</p>
+      <h2><span data-en="Education" data-id="Pendidikan">Education</span> <span data-en="& Research" data-id="& Penelitian">& Research</span></h2>
+
+      <div class="education-grid">
+        <article class="education-card">
+          <h3>Universitas Pendidikan Indonesia</h3>
+          <p data-en="Bachelor of Computer Engineering · Bandung" data-id="Sarjana Teknik Komputer · Bandung">Bachelor of Computer Engineering · Bandung</p>
+          <p><strong>GPA: 3.82 / 4.00</strong></p>
+          <p class="muted-small" data-en="September 2021 – August 2025" data-id="September 2021 – Agustus 2025">September 2021 – August 2025</p>
+        </article>
+
+        <article class="education-card">
+          <h3 data-en="Undergraduate Thesis" data-id="Skripsi">Undergraduate Thesis</h3>
+          <p data-en="Development of a Secure Mobile Chat Application Using RC4 and Caesar Cipher Encryption." data-id="Pengembangan Aplikasi Chat Mobile yang Aman Menggunakan Enkripsi RC4 dan Caesar Cipher.">Development of a Secure Mobile Chat Application Using RC4 and Caesar Cipher Encryption.</p>
+          <p class="muted-small" data-en="The study reported zero observed data leakage in its Wireshark validation and a correlation coefficient of -0.014." data-id="Penelitian melaporkan tidak ditemukan kebocoran data pada validasi Wireshark serta nilai koefisien korelasi sebesar -0,014.">The study reported zero observed data leakage in its Wireshark validation and a correlation coefficient of -0.014.</p>
+        </article>
+      </div>
+
+      <h3 class="skill-group-title" data-en="Leadership & Organization" data-id="Kepemimpinan & Organisasi">Leadership & Organization</h3>
+      <article class="education-card">
+        <h3 data-en="Head of Planning Bureau — Entrepreneurship Department" data-id="Kepala Biro Perencanaan — Departemen Kewirausahaan">Head of Planning Bureau — Entrepreneurship Department</h3>
+        <p>HIMA Teknik Komputer UPI · <span data-en="February – December 2023" data-id="Februari – Desember 2023">February – December 2023</span></p>
+        <p data-en="Coordinated departmental programs, fundraising initiatives, and internal team operations." data-id="Mengoordinasikan program departemen, kegiatan penggalangan dana, dan operasional internal tim.">Coordinated departmental programs, fundraising initiatives, and internal team operations.</p>
+      </article>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section">
+      <p class="section-label" data-en="CONTINUOUS LEARNING" data-id="PEMBELAJARAN BERKELANJUTAN">CONTINUOUS LEARNING</p>
+      <h2><span data-en="Certifications" data-id="Sertifikasi">Certifications</span> <span data-en="& Training" data-id="& Pelatihan">& Training</span></h2>
+
+      <div class="certifications-grid">
+        <article class="cert-card">
+          <h3>Laravel Training</h3>
+          <p>Laravel Indonesia Community · 2023</p>
+        </article>
+        <article class="cert-card">
+          <h3>Microsoft Office Specialist (MOS)</h3>
+          <p>Certiport · 2023</p>
+        </article>
+        <article class="cert-card">
+          <h3>Dicoding Indonesia</h3>
+          <p data-en="Programming Fundamentals, Programming Logic 101, Back-End Development with Google Cloud, Cloud Computing Fundamentals, AI Fundamentals, JavaScript Fundamentals, and Web Development Fundamentals." data-id="Programming Fundamentals, Programming Logic 101, Back-End Development with Google Cloud, Cloud Computing Fundamentals, AI Fundamentals, JavaScript Fundamentals, dan Web Development Fundamentals.">Programming Fundamentals, Programming Logic 101, Back-End Development with Google Cloud, Cloud Computing Fundamentals, AI Fundamentals, JavaScript Fundamentals, and Web Development Fundamentals.</p>
+          <p class="muted-small">2024</p>
+        </article>
+        <article class="cert-card">
+          <h3>Google Career Certificates — Coursera</h3>
+          <p data-en="Foundations of Cybersecurity, Computer Networking, and System Administration & IT Infrastructure Services." data-id="Foundations of Cybersecurity, Computer Networking, serta System Administration & IT Infrastructure Services.">Foundations of Cybersecurity, Computer Networking, and System Administration & IT Infrastructure Services.</p>
+          <p class="muted-small">2024</p>
+        </article>
+        <article class="cert-card">
+          <h3>MikroTik Certified Network Associate (MTCNA)</h3>
+          <p>MikroTik · 2024</p>
+        </article>
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
-        <p class="section-label">LET'S CONNECT</p>
-        <h2>Get In <span>Touch</span></h2>
+      <p class="section-label" data-en="LET'S CONNECT" data-id="MARI TERHUBUNG">LET'S CONNECT</p>
+      <h2><span data-en="Get in" data-id="Hubungi">Get in</span> <span data-en="Touch" data-id="Saya">Touch</span></h2>
+      <p class="contact-intro"
+         data-en="I am open to junior software development opportunities, technical collaborations, and conversations about building useful technology. Feel free to contact me."
+         data-id="Saya terbuka terhadap peluang pekerjaan junior software development, kolaborasi teknis, dan diskusi tentang pengembangan teknologi yang bermanfaat. Silakan hubungi saya.">
+        I am open to junior software development opportunities, technical collaborations, and conversations about building useful technology. Feel free to contact me.
+      </p>
 
-        <p>
-            I'm open to opportunities and collaborations.
-            Feel free to reach out!
-        </p>
-
-        <a href="mailto:your-email@example.com"
-           class="btn primary">
-            Email Me
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:tayerzuhairmawan@gmail.com">
+          <strong>Email</strong>
+          <p>tayerzuhairmawan@gmail.com</p>
         </a>
-
-        <div class="social-links">
-            <a href="https://github.com/tayerr" target="_blank">
-                GitHub
-            </a>
-        </div>
+        <a class="contact-card" href="https://www.linkedin.com/in/muhammadtiarz/" target="_blank" rel="noopener noreferrer">
+          <strong>LinkedIn</strong>
+          <p>linkedin.com/in/muhammadtiarz</p>
+        </a>
+        <a class="contact-card" href="https://github.com/tayerr" target="_blank" rel="noopener noreferrer">
+          <strong>GitHub</strong>
+          <p>github.com/tayerr</p>
+        </a>
+      </div>
     </section>
+  </main>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 My Portfolio. Built with passion.</p>
-    </footer>
+  <footer>
+    <div class="footer-copy">
+      © <span id="currentYear" class="footer-accent"></span>
+      <span data-en="Muhammad Tiar Zuhairmawan. Built with care." data-id="Muhammad Tiar Zuhairmawan. Dibuat dengan sepenuh hati.">Muhammad Tiar Zuhairmawan. Built with care.</span>
+    </div>
+  </footer>
 
+  <script>
+    // Bilingual content switcher: English by default, Indonesian on toggle.
+    (function () {
+      const toggle = document.getElementById("languageToggle");
+      const translatable = document.querySelectorAll("[data-en][data-id]");
+      let currentLanguage = "en";
+
+      function setLanguage(language) {
+        currentLanguage = language;
+        document.documentElement.lang = language;
+
+        translatable.forEach((element) => {
+          element.textContent = element.getAttribute(`data-${language}`);
+        });
+
+        toggle.textContent = language === "en" ? "ID" : "EN";
+        toggle.setAttribute(
+          "aria-label",
+          language === "en" ? "Switch to Indonesian" : "Switch to English"
+        );
+        toggle.setAttribute(
+          "title",
+          language === "en" ? "Switch to Indonesian" : "Switch to English"
+        );
+      }
+
+      toggle.addEventListener("click", () => {
+        setLanguage(currentLanguage === "en" ? "id" : "en");
+      });
+
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      setLanguage("en");
+    })();
+  </script>
 </body>
 </html>
